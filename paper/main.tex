@@ -1,0 +1,210 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[letterpaper,hmargin=1.0in,top=0.92in,bottom=0.92in]{geometry}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,enumitem}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{
+  pdftitle={Seven-Connectivity, Triple-Three-Cycle Mapping Cones, Depth-Two Acyclicity Squares, and Homological Barriers for Monotone Graph Evasiveness on Ten Vertices},
+  pdfauthor={Peiwei Wu and Qian Peng}
+}
+\raggedbottom
+\setlength{\emergencystretch}{1.4em}
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\widetildeH}{\widetilde{H}}
+
+\title{Seven-Connectivity, Triple-Three-Cycle Mapping Cones, Depth-Two\\Acyclicity Squares, and Homological Barriers for Monotone\\Graph Evasiveness on Ten Vertices}
+\author{Peiwei Wu \qquad Qian Peng\thanks{Corresponding author. \href{mailto:qianpeng@student.unimelb.edu.au}{\texttt{qianpeng@student.unimelb.edu.au}}.}}
+\date{December 11, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Building on the fixed-point profile reduction of monotone graph evasiveness on ten vertices to Pattern~\(B\) and its Alexander dual \(B^*\)~\cite{wp26}, we prove three structural topological theorems and establish three exact homological barriers clarifying the remaining gap toward the \(n=10\) Aanderaa--Karp--Rosenberg (AKR) conjecture. First (Theorem~A), every Pattern-\(B\) (or \(B^*\)) complex on \(10\) vertices is \(7\)-connected, its reduced integral homology is supported solely in degrees \(8\) through \(34\), and integral acyclicity is equivalent to contractibility. Second (Theorem~B), for the \(15\)-orbit triple-\(3\)-cycle action \(P = \langle(012)(345)(678)\rangle\), \(\F_3\)-acyclicity of \(X^P\) is equivalent to the \(12\)-coordinate map \(g_* - f_*: \widetildeH_q(V;\F_3)\to \widetildeH_q(U;\F_3)\) being an isomorphism in every degree, with relative chain complex given by the mapping cone of \(tg - f\) over the local ring \(R = \F_3[u]/(u^3)\); tensoring with \(R/(u^j)\) (\(j=1,2,3\)) yields exact partial-interval obstructions, exact Betti vectors \((90,18),(180,36),(270,54)\) on \texttt{cp14\_facets} and \((9,18,9),(18,36,18),(27,54,27)\) on \texttt{smith\_facets} (enforcing weighted face-edit bounds of \(324\) and \(108\)), and an explicit \(16\)-facet Branch-BI completion acyclic at \(j=1,3\). Third (Theorem~C), edge transitivity forces homology isomorphisms around the entire depth-\(2\) four-corner square \((K_{11}, K_{10}, K_{01}, K_{00})\), collapsing every mixed depth-\(2\) schedule to simultaneous acyclicity of all six depth-\(2\) states, and we record exact involution orbit counts \(t(k) = (37, 31, 27, 25, 25)\) and \(C_2^5\)-normalizer orbit counts \((25, 21, 19, 18, 17, 16, 15)\) with an exact \(\F_2[u]/(u^2)\) null-homotopy criterion. Finally (Barriers~D1--D3), exact rational linear algebra across all \(106\) ten-vertex trees and \(657\) connected unicyclic graphs proves vanishing global degree-\(8\) and degree-\(34\) inclusion ranks \(d_{\mathrm{triv}} = d_{\mathrm{sgn}} = d^*_{\mathrm{triv}} = d^*_{\mathrm{sgn}} = 0\) across Base, BI, BII, and BIII, while prime-power row inclusion ranks, equivariant \(C_2^5\) cones, and coupled Core-\(400\) / \texttt{MIXED\_ALL6} witnesses survive local Smith and Euler checks. The \(n=10\) AKR conjecture remains open.
+\end{abstract}
+
+\section{Introduction}
+The Aanderaa--Karp--Rosenberg (AKR) conjecture asserts that every nontrivial monotone graph property on \(n\) vertices is evasive, i.e., has deterministic decision-tree complexity \(\binom{n}{2}\). By the Kahn--Saks--Sturtevant topological method~\cite{kss84}, any non-evasive monotone graph property corresponds to a collapsible (hence contractible and integrally acyclic) \(S_n\)-invariant simplicial complex \(X\subseteq 2^{E(K_n)}\), and Smith theory forces \(\F_p\)-acyclicity of every fixed complex \(X^P\) for every \(p\)-subgroup \(P\le S_n\). Following prior resolution of prime-power orders~\cite{kss84} and small composite orders including \(n=6\) and \(n=12\) (see~\cite{cks02,wp26}), the smallest open order is \(n=10\).
+
+In~\cite{wp26}, fixed-point and homology restrictions reduced any putative non-evasive monotone graph complex on \(n=10\) vertices to a single remaining cut-and-circulant profile (Pattern~\(B\), together with its Alexander dual \(B^*\)), defined by accepting all disconnected graphs and the circulants \(\operatorname{Circ}_{10}(1,2)\), \(\operatorname{Circ}_{10}(2,4,5)\) (in particular \(C_{10}\)) and rejecting all co-disconnected graphs and the circulants \(G_{13} = \operatorname{Circ}_{10}(1,3)\), \(G_{15} = \operatorname{Circ}_{10}(1,5)\), with three surviving scorpion branches (BI, BII, BIII) determined by the boundary bits \((A_2, D_2)\).
+
+This note records three unconditional topological reductions (Theorems~A, B, and~C) and three verified homological barriers (Barriers~D1--D3) on Pattern~\(B\) and \(B^*\). All finite tree reductions, \(R = \F_3[u]/(u^3)\) mapping-cone Betti calculations, \(106\)-tree / \(657\)-unicyclic exact rational ranks, and involution/\(C_2^5\) orbit tables are independently verified by the standalone pure-Python standard-library script \texttt{verify\_\allowbreak n10\_\allowbreak results.py} in \texttt{verification/}.
+
+\section{Theorem A: Seven-connectivity and contractibility in Pattern \texorpdfstring{\(B\)}{B}}\label{sec:thma}
+
+\begin{theorem}[Seven-connectivity and integral-acyclicity equivalence]\label{thm:A}
+Every monotone simplicial complex \(X\subseteq 2^{E(K_{10})}\) in Pattern~\(B\) (accepting all disconnected graphs and \(C_{10}\), and rejecting all co-disconnected graphs and \(G_{15} = \operatorname{Circ}_{10}(1,5)\)) satisfies:
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item \(X\) is \(7\)-connected; in particular, \(X\) is integrally acyclic if and only if \(X\) is contractible.
+\item The Alexander dual \(X^\vee\) is also \(7\)-connected, and therefore the reduced integral homology \(\widetildeH_q(X;\Z)\) can be nonzero only in degrees \(8\le q\le 34\).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Every graph on \(10\) vertices with at most \(8\) edges is disconnected and therefore belongs to \(X\). Hence \(X\) contains the full \(7\)-skeleton of the \(44\)-simplex \(\Delta^{44}\), which makes \(X\) \(6\)-connected (simply connected with \(\widetildeH_q(X;\Z)=0\) for \(q\le 6\)).
+
+To prove \(\widetildeH_7(X;\Z)=0\), note that every \(7\)-cycle of \(X\) bounds an integral \(8\)-chain in \(\Delta^{44}\), so it suffices to show that the boundary \([\partial\sigma]\in H_7(X;\Z)\) vanishes for every \(9\)-edge graph \(\sigma\). If \(\sigma\) is disconnected, \(\sigma\in X\) and \([\partial\sigma]=0\) immediately. Otherwise \(\sigma = T\) is a spanning tree on \(10\) vertices. Root \(T\) at a fixed vertex \(v_0\). If \(T\) is not a Hamilton path starting at \(v_0\), choose a vertex \(a\) having two distinct children \(b, c\) in the rooted tree, and form the \(10\)-edge unicyclic graph \(T + bc\). Its unique cycle is the triangle \(abc\); deleting any edge outside \(\{ab, ac, bc\}\) produces a disconnected \(9\)-edge graph, which lies in \(X\) and has trivial boundary in \(H_7(X;\Z)\). Consequently, the relation \(\partial^2[T + bc] = 0\) expresses \([\partial T]\) (up to signs) as an integral linear combination of \([\partial((T+bc)-ab)]\) and \([\partial((T+bc)-ac)]\).
+
+In both replacement trees, the subtree below one of \(b, c\) is reattached one level deeper (below its sibling), strictly increasing the sum of graph distances from root \(v_0\). Iterating this finite descent terminates at Hamilton paths \(P_{10}\) starting at \(v_0\). Every Hamilton path embeds in \(C_{10}\), which is accepted in Pattern~\(B\), so \([\partial P_{10}] = 0\) and hence \(H_7(X;\Z) = 0\). By Hurewicz's theorem, \(X\) is \(7\)-connected; by Whitehead's theorem, integral acyclicity of a simply connected finite CW-complex is equivalent to contractibility.
+
+For~(2), \(X^\vee\) accepts all complements of graphs rejected by \(X\). Every disconnected graph has a co-disconnected complement (rejected by \(X\)), so \(X^\vee\) accepts all disconnected graphs; moreover \(G_{15} = \operatorname{Circ}_{10}(1,5)\) embeds in \(\overline{C_{10}}\), so \(\overline{C_{10}}\) is rejected by \(X\) and \(C_{10}\in X^\vee\). Repeating the proof of~(1) shows \(X^\vee\) is \(7\)-connected, so \(\widetildeH_k(X^\vee;\Z) = 0\) for \(k\le 7\). By Alexander duality on \(45\) coordinates, \(\widetildeH_q(X;\Z)\cong \widetildeH^{42-q}(X^\vee;\Z) = 0\) for \(q\ge 35\) (using Universal Coefficients at \(q=35\) since \(\widetildeH_7(X^\vee;\Z) = \widetildeH_6(X^\vee;\Z) = 0\)).
+\end{proof}
+
+\section{Theorem B: Exact \texorpdfstring{\(\F_3[u]/(u^3)\)}{F3[u]/(u3)} mapping cone for the triple-3-cycle}\label{sec:thmb}
+
+Consider the triple-\(3\)-cycle subgroup \(P = \langle(012)(345)(678)\rangle\le S_{10}\), moving three disjoint triples \(V_0, V_1, V_2\) and fixing vertex \(9\). Its \(15\) edge orbits split into three spokes \(s_0, s_1, s_2\) (where \(s_j\) joins vertex \(9\) to \(V_j\)) and \(12\) internal edge orbits \(I\) (three triangles and nine cross-matchings). Let \(r\in N_{S_{10}}(P)\) cyclically rotate \(V_0\to V_1\to V_2\to V_0\) while preserving internal positions, and let \(s\) swap \(V_0\) and \(V_1\) while fixing \(V_2\) and \(9\). For any \(P\)-fixed complex \(K = X^P\) and \(J\subseteq\{0,1,2\}\), set
+\[
+K_J = \{F\subseteq I : F\cup\{s_j : j\in J\}\in K\}.
+\]
+In Pattern~\(B\), vertex \(9\) is isolated in every \(0\)-spoke face (hence disconnected) and universal in every \(3\)-spoke face (hence co-disconnected), forcing
+\[
+K_\varnothing = 2^I, \qquad K_{\{0,1,2\}} = \varnothing.
+\]
+Put \(U = K_{\{0\}}\) and \(V = K_{\{0,1\}}\), and define the two simplicial maps \(f: V\hookrightarrow U\) and \(g: V\hookrightarrow K_{\{1\}}\xrightarrow{r^{-1}} U\).
+
+\begin{theorem}[Twelve-coordinate mapping-cone reduction for \(g=9\)]\label{thm:B}
+Let \(K = X^P\) satisfy \(K_\varnothing = 2^I\) and \(K_{\{0,1,2\}} = \varnothing\), and write \(R = \F_3[C_3] = \F_3[t]/(t-1)^3 = \F_3[u]/(u^3)\) with \(u = t - 1\).
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item Up to a degree shift, the relative chain complex \(\widetilde{C}_*(K, K_\varnothing;\F_3)\) is isomorphic as an \(R\)-complex to the mapping cone \(\operatorname{Cone}(tg - f)\) of
+\[
+\widetilde{C}_*(V;\F_3)\otimes_{\F_3} R \xrightarrow{\,tg - f\,} \widetilde{C}_*(U;\F_3)\otimes_{\F_3} R.
+\]
+\item \(K\) is \(\F_3\)-acyclic if and only if \(g_* - f_*: \widetildeH_q(V;\F_3)\to \widetildeH_q(U;\F_3)\) is an isomorphism for every \(q\). Moreover, the involutions \(s\) on \(V\) and \(a = r^{-1}s\) on \(U\) satisfy \(a(g - f)s = -(g - f)\), exchanging \(+\) and \(-\) eigenspaces in characteristic \(3\).
+\item For any partial interval \(A\subseteq K\subseteq B\) and each \(j\in\{1,2,3\}\), \(\F_3\)-acyclicity of \(K\) requires the induced map \(\widetildeH_*(\operatorname{Cone}_j(A))\to \widetildeH_*(\operatorname{Cone}_j(B))\) after tensoring with \(R/(u^j)\) to vanish identically.
+\item For any witness \(W\) and any \(\F_3\)-acyclic completion \(Y\) on the same orbit cube, \(|W_k\setminus Y_k| + |Y_{k+1}\setminus W_{k+1}| \ge \widetilde{\beta}_k(W;\F_3)\).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Every cell of \(K\setminus K_\varnothing\) carries either one spoke or two spokes, and removing an internal coordinate acts inside its spoke layer \(K_J\), while removing a spoke from a two-spoke cell takes the signed difference of its two inclusions into the single-spoke layers. Identifying the three spoke layers cyclically via \(r\) makes the relative chain complex (shifted by \(1\)) precisely the free \(R\)-module mapping cone \(\operatorname{Cone}(tg - f)\), proving~(1).
+
+Because \(K_\varnothing = 2^I\) is contractible, \(K\) is \(\F_3\)-acyclic if and only if \(\operatorname{Cone}(tg - f)\) is exact, equivalently \((tg - f)_*\) is an isomorphism of finite free \(R\)-modules in every degree \(q\). Over the local ring \(R = \F_3[u]/(u^3)\) with nilpotent maximal ideal \((u)\), a linear map between finite free \(R\)-modules is invertible if and only if its reduction modulo \(u\)---namely \(g_* - f_*\)---is invertible. Direct permutation algebra gives \(g = afs\) and hence \(a(g-f)s = -(g-f)\), proving~(2).
+
+For~(3), an acyclic completion \(K\) gives a bounded exact complex of free \(R\)-modules, which splits by induction from bottom degree and therefore remains exact after tensoring with \(R/(u^j)\) for \(j=1,2,3\); since the partial inclusion factors through \(K\), its induced homology map must vanish. Part~(4) follows by editing \(W\) down to \(W\cap Y\) in decreasing dimension and up to \(Y\) in increasing dimension, as each single \(k\)-deletion or \((k+1)\)-addition lowers \(\widetilde{\beta}_k\) by at most \(1\).
+\end{proof}
+
+Evaluating Theorem~\ref{thm:B} on the two prior witnesses of~\cite{wp26} and on our new \(16\)-facet Branch-BI completion (\texttt{facets\_\allowbreak model400\_\allowbreak BI.txt} in \texttt{data/}) certifies:
+\begin{center}
+\begin{tabular}{lcccl}
+\toprule
+Witness & \(j=1\) Betti & \(j=2\) Betti & \(j=3\) Betti & Min.\ orbit-face edits \\
+\midrule
+\texttt{cp14\_facets} & \(\beta_{4,5} = (90, 18)\) & \((180, 36)\) & \((270, 54)\) & \(\ge 270 + 54 = 324\) \\
+\texttt{smith\_facets} & \(\beta_{3,4,5} = (9, 18, 9)\) & \((18, 36, 18)\) & \((27, 54, 27)\) & \(\ge 27 + 54 + 27 = 108\) \\
+\texttt{facets\_model400\_BI} & \(0\) & \(0\) & \(0\) & \(\F_3\)-acyclic (\(j=1,3\)) \\
+\bottomrule
+\end{tabular}
+\end{center}
+Note that \(j=1\) and \(j=2\) genuinely refine ordinary \(j=3\) relative homology algebraically (over \(R\), the degree-\(1\) identity chain map between two copies of \(R\xrightarrow{u}R\) in shifted degrees vanishes in ordinary homology while inducing the identity modulo \(u\)).
+
+\section{Theorem C: Depth-two acyclicity square and normalizer orbit structure}\label{sec:thmc}
+
+\begin{theorem}[Depth-\(2\) four-corner acyclicity square and normalizer orbits]\label{thm:C}
+The following structural reductions hold for non-evasive monotone graph properties on \(n=10\) vertices:
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item \emph{Four-corner acyclicity square:} For any two distinct edges \(e, f\in E(K_{10})\), let \(K_{ab}\) (\(a,b\in\{0,1\}\)) denote the four restriction complexes on the remaining \(43\) edges. If a property is non-evasive, then all four single-edge marginals (deletion and link of \(e\), and of \(f\)) are acyclic by edge transitivity, so the deletion--link exact sequences induce homology isomorphisms along all four sides of
+\[
+\begin{matrix}
+K_{11} & \longrightarrow & K_{10} \\
+\downarrow & & \downarrow \\
+K_{01} & \longrightarrow & K_{00}.
+\end{matrix}
+\]
+Consequently, if a decision tree queries an adjacent (respectively disjoint) second edge in \emph{either} first-edge branch, then all four response complexes for an adjacent (respectively disjoint) edge pair are integrally acyclic. In particular, any mixed depth-\(2\) schedule (\texttt{ad} or \texttt{da}) collapses to simultaneous acyclicity of all six distinct depth-\(2\) state types (\texttt{a00}, \texttt{a01}, \texttt{a11}, \texttt{d00}, \texttt{d01}, \texttt{d11}) together with \texttt{root}, \texttt{del}, and \texttt{link}.
+\item \emph{Exact involution and \(C_2^5\)-normalizer orbit counts:} An involution of \(S_{10}\) with \(k\in\{1,2,3,4,5\}\) disjoint transpositions has exactly
+\[
+t(k) = \frac{45 + k + \binom{10-2k}{2}}{2} = (37, 31, 27, 25, 25)
+\]
+edge orbits (so the \(27\)-orbit involution is \(k=3\), while \(k=4\) and \(k=5\) both have \(25\) orbits). For the five-transposition involution \(\tau_5\), its normalizer contains the elementary abelian subgroup \(C_2^5\) flipping individual pairs; for each partition \(\pi\) of the five pairs, the subgroup \(P_\pi\le C_2^5\) of flips constant on parts of \(\pi\) has
+\[
+t(P_\pi) = 15 + \sum_{D\in\pi}\binom{|D|}{2} \in \{25, 21, 19, 18, 17, 16, 15\}
+\]
+edge orbits across the seven partition shapes \((5), (4,1), (3,2), (3,1,1), (2,2,1), (2,1,1,1), (1^5)\).
+\item \emph{Equivariant \(R\)-linear null-homotopy criterion:} Across any index-\(2\) normalizer step \(Q\triangleleft P\) swapping disjoint pairs of orbit coordinates, after midpoint subdivision of swapped edges the relative complex \(C_*(X^Q, X^P;\F_2)\) is free over \(R_2 = \F_2[u]/(u^2)\). For partial bounds \(L\subseteq X\subseteq U\), \(\F_2\)-acyclicity of \(X^Q\) implies that the inclusion \(i: C_*(L^Q, L^P)\to C_*(U^Q, U^P)\) is \(R_2\)-linearly null-homotopic (strictly stronger than vanishing of both \(j=1\) and \(j=2\) homology maps).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For~(1), edge transitivity implies that deleting or linking any single edge yields an acyclic complex. Writing \(K_1 = \operatorname{lk}_e(X) = K_{10}\cup (f * K_{11})\), acyclicity of \(K_1\) makes the inclusion \(K_{11}\to K_{10}\) a homology isomorphism, and symmetrically along the other three sides of the square. If any one corner is acyclic (as forced at a valid depth-\(2\) node), all four corners are acyclic; mixed schedules hit both an adjacent and a disjoint pair, forcing all six depth-\(2\) types to be acyclic.
+
+For~(2), an involution with \(k\) transpositions fixes the \(k\) matched edges and all \(\binom{10-2k}{2}\) edges among the \(10-2k\) fixed vertices, pairing all remaining edges, giving \(t(k)\). For \(P_\pi\le C_2^5\), the \(5\) intra-pair matching edges are fixed, two pairs in the same block retain \(2\) orbits (parallel and crossed), and two pairs in different blocks merge into \(1\) orbit, yielding \(5 + \binom{5}{2} + \sum_{D\in\pi}\binom{|D|}{2} = 15 + \sum_{D\in\pi}\binom{|D|}{2}\). For~(3), midpoint subdivision makes every setwise fixed simplex pointwise fixed so \(C_*(X^Q, X^P;\F_2)\) is bounded, free, and acyclic over \(R_2\), hence \(R_2\)-contractible, forcing the factorization \(L\hookrightarrow X\hookrightarrow U\) to be \(R_2\)-null-homotopic.
+\end{proof}
+
+\begin{remark}[Forest-adversary ceiling under cut pins alone]
+An adversary relying solely on ``all disconnected graphs accepted, all co-disconnected graphs rejected'' cannot force more than \(2n - 3 = 17\) queries: maintaining forests of present and absent edges, as long as both remain disconnected some pair of vertices lies in distinct components of both forests, and querying it decreases the sum of component counts by \(1\). Hence the Pattern-\(B\) circulant and scorpion constraints are essential to any \(45\)-query lower bound.
+\end{remark}
+
+\section{Barriers D1--D3: Global tree--unicyclic ranks and local survival}\label{sec:barriers}
+
+\begin{theorem}[Barrier D1: Exact vanishing of global degree-\(8\) and degree-\(34\) inclusion ranks]\label{thm:D1}
+Let \(D\subset \Delta^{44}\) be the complex of all disconnected \(10\)-vertex graphs, and let \(D\subseteq L\subseteq X\subseteq U\) be the lower and upper monotone bounds for Base Pattern~\(B\) or any of its three scorpion branches \textup{BI}, \textup{BII}, \textup{BIII}. For \(\lambda\in\{\mathbf{1}, \mathrm{sgn}\}\), let \(T_L^\lambda\), \(W_U^\lambda\), and \(W_{\mathrm{all}}^\lambda\) denote the spans in the \(\lambda\)-coinvariant space of \(C_8(\Delta^{44}, D;\Q)\) generated respectively by forced spanning trees, relative boundaries of allowed connected unicyclic graphs, and relative boundaries of all \(657\) connected unicyclic graphs. Then:
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+\item The exact rank of the \(\lambda\)-isotypic component of \(\widetildeH_8(L;\Q)\to \widetildeH_8(U;\Q)\) is
+\[
+d_\lambda = \dim(T_L^\lambda \cap W_{\mathrm{all}}^\lambda) - \dim(T_L^\lambda \cap W_U^\lambda).
+\]
+\item Among the \(106\) unlabeled \(10\)-vertex trees, exactly \(19\) survive for \(\lambda = \mathbf{1}\) and \(97\) for \(\lambda = \mathrm{sgn}\); among the \(657\) connected unicyclic graphs, \(158\) survive for \(\mathbf{1}\) and \(501\) for \(\mathrm{sgn}\), and \(W_{\mathrm{all}}^\lambda\) has exact full rank \(19/19\) and \(97/97\) (confirming Stanley's theorem that \(H_8(D;\Q)=0\) and \(\Delta^{44}\) is acyclic).
+\item Across Base, \textup{BI}, \textup{BII}, and \textup{BIII}, both primal degree-\(8\) ranks and Alexander-dual degree-\(34\) ranks vanish identically:
+\[
+d_{\mathrm{triv}} = d_{\mathrm{sgn}} = d^*_{\mathrm{triv}} = d^*_{\mathrm{sgn}} = 0.
+\]
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Replacing each connected component of a nonempty disconnected graph by a clique defines an ascending closure operator onto the proper part of the partition lattice \(\Pi_{10}\), which has dimension \(7\), so \(H_8(D;\Q) = 0\). By the long exact sequence of the pair \((L, D)\), \(H_8(L;\Q)\) identifies with \(\ker(H_8(L, D;\Q)\to H_7(D;\Q))\); a tree combination maps to zero in \(H_7(D;\Q)\) if and only if it bounds relative to \(D\) in \(\Delta^{44}\) (i.e., lies in \(W_{\mathrm{all}}\)), and vanishes in \(H_8(U;\Q)\) if and only if it lies in \(W_U\). Taking rational \(\lambda\)-isotypic components is exact, proving~(1). Parts~(2) and~(3) are established by exact rational RREF in \texttt{verify\_\allowbreak n10\_\allowbreak results.py}.
+\end{proof}
+
+We summarize the companion computational barriers established in our \(n=10\) audit (Barriers~D2 and~D3):
+\begin{itemize}[leftmargin=2em,itemsep=2pt]
+\item \textbf{Barrier D2 (Prime-power and equivariant-cone rank vanishing):} Across all \(1{,}657\) prime-power fixed-point rows across branches BI, BII, and BIII, together with equivariant cone scans along the \(C_2^5\)-normalizer hierarchy, ordinary interval inclusion ranks vanish across every tested cube.
+\item \textbf{Barrier D3 (Coupled multi-cube and \texttt{MIXED\_ALL6} survival):} Coupled CEGAR/MILP experiments across the \(824\)-cube Core-\(400\) suite and the \(759\)-Smith-cube \texttt{MIXED\_ALL6} depth-\(2\) schedule admit feasible completions (including the independently verified \(16\)-facet BI witness \texttt{facets\_\allowbreak model400\_\allowbreak BI.txt} in \texttt{data/} clearing \(g=9\) at both \(j=1\) and \(j=3\)). Structurally, any graph with trivial automorphism group appears in \emph{no} nonidentity root orbit cube \(X^H\) (\(H\ne 1\)), so nonidentity fixed-point constraints cannot directly constrain asymmetric contributions to the global Euler polynomial \(F_X(z) = \sum_{[G]}\frac{10!}{|\Aut(G)|} x(G) z^{|E(G)|}\), where root acyclicity requires \(F_X(-1) = 0\) and non-evasiveness requires a double root \(F_X(-1) = F'_X(-1) = 0\).
+\end{itemize}
+
+\section{Computational verification and author contributions}
+
+The standalone pure-Python standard-library script \texttt{verify\_\allowbreak n10\_\allowbreak results.py} in \texttt{verification/} (reading only the three facet files in \texttt{data/}, with zero \texttt{assert} statements and byte-identical deterministic output under \texttt{python3 -I -B} and \texttt{python3 -O -I -B}) independently verifies:
+\begin{itemize}[leftmargin=2em,itemsep=2pt]
+\item Theorem~\ref{thm:A}: enumeration of all \(106\) ten-vertex trees, verification of strict distance-sum increase on all \(105\) branched trees down to \(P_{10}\subseteq C_{10}\), and embedding \(G_{15}\subseteq \overline{C_{10}}\);
+\item Theorem~\ref{thm:B}: reflection identity \(a(g-f)s = -(g-f)\), exact \(j=1,2,3\) mapping-cone \(\F_3\)-Betti numbers on \texttt{cp14\_facets} and \texttt{smith\_facets}, and \(\F_3\)-acyclicity (\(j=1,3\)) plus Pattern-\(B\)/BI validity of the \(16\)-facet witness \texttt{facets\_model400\_BI.txt};
+\item Theorem~\ref{thm:C}: exact involution orbit counts \(t(k) = (37, 31, 27, 25, 25)\) and \(C_2^5\) partition orbit counts \((25, 21, 19, 18, 17, 16, 15)\); and
+\item Theorem~\ref{thm:D1}: pure-stdlib enumeration of all \(106\) trees and \(657\) connected unicyclic graphs, exact rational RREF confirming Stanley full rank \(19/19\) and \(97/97\), and \(d_{\mathrm{triv}} = d_{\mathrm{sgn}} = d^*_{\mathrm{triv}} = d^*_{\mathrm{sgn}} = 0\) across Base, BI, BII, and BIII.
+\end{itemize}
+
+\paragraph{Author contributions and use of AI.}
+Peiwei Wu and Qian Peng conceived the research program, posed the problem, directed the proof strategy, and take responsibility for the content of the paper. AI assistants (Codex and Antigravity) contributed to proof exploration, verification scripting, and manuscript drafting.
+
+\begin{thebibliography}{9}
+
+\bibitem{cks02}
+A.~Chakrabarti, S.~Khot, and Y.~Shi,
+\emph{Evasiveness of subgraph containment and related properties},
+SIAM J.\ Comput.\ \textbf{31} (2002), 866--875.
+
+\bibitem{kss84}
+J.~Kahn, M.~Saks, and D.~Sturtevant,
+\emph{A topological approach to evasiveness},
+Combinatorica \textbf{4} (1984), 297--306.
+
+\bibitem{wp26}
+P.~Wu and Q.~Peng,
+\emph{Fixed-point restrictions and homology obstructions for graph evasiveness on ten vertices and composite orders},
+preprint, December 2026, \href{https://doi.org/10.5281/zenodo.25068270}{doi:10.5281/zenodo.25068270}.
+
+\end{thebibliography}
+
+\end{document}
