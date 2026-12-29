@@ -1,0 +1,33 @@
+{
+  "title": "Seven-Connectivity, Triple-Three-Cycle Mapping Cones, Depth-Two Acyclicity Squares, and Homological Barriers for Monotone Graph Evasiveness on Ten Vertices",
+  "version": "1.0.1",
+  "publication_date": "2026-12-11",
+  "license": "cc-by-4.0",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "creators": [
+    {
+      "name": "Wu, Peiwei",
+      "orcid": "0009-0008-3096-1669"
+    },
+    {
+      "name": "Peng, Qian",
+      "orcid": "0009-0009-2486-2485"
+    }
+  ],
+  "contributors": [
+    {
+      "name": "Peng, Qian",
+      "orcid": "0009-0009-2486-2485",
+      "type": "ContactPerson"
+    }
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/zxcipo753/akr-evasiveness-n10-homological-barriers",
+      "relation": "isSupplementedBy",
+      "scheme": "url"
+    }
+  ],
+  "description": "A non-evasive monotone graph property on ten vertices would have to pass both global and fixed-point homology tests. We study these tests for Pattern B and its Alexander dual. Both complexes are 7-connected, their reduced integral homology is supported in degrees 8 through 34, and integral acyclicity is equivalent to contractibility. For three disjoint 3-cycles we express the relative chains as a mapping cone on twelve coordinates over F₃[u]/(u³). This gives three interval tests and lower bounds of 324 and 108 orbit-face edits for two witnesses. We also prove a depth-two acyclicity square and an equivariant null-homotopy criterion for index-two steps. A census of 106 trees and 657 connected unicyclic graphs gives zero inclusion ranks for the trivial and sign components in degrees 8 and 34 for all four nested branch intervals. These tests leave the ten-vertex evasiveness problem open. Lean 4 covers the twelve numbered theorem parts with defined endpoint cones and nested bounds, excluding the Betti tables, Remark 4.2 and the computational reports D2 and D3."
+}
